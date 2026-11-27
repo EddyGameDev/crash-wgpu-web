@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crash-common",
+    "crates/psx-gpu",
+    "crates/crash-native",
+    "crates/crash-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["OpenCode port"]
+repository = "https://github.com/Prodigy75000/RustStation"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

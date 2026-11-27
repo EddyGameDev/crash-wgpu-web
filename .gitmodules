@@ -1,0 +1,3 @@
+[submodule "RustStation"]
+	path = RustStation
+	url = https://github.com/Prodigy75000/RustStation.git

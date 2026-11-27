@@ -1,0 +1,14 @@
+{
+  "name": "Crash Bandicoot - Rust WGPU Web Port",
+  "short_name": "Crash",
+  "description": "A Rust/WGPU browser port of Crash Bandicoot. Requires your own disc.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0f14",
+  "theme_color": "#0c0f14",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

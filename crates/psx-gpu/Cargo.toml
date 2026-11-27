@@ -1,0 +1,15 @@
+[package]
+name = "psx-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WGPU presentation of the RustStation framebuffer with widescreen scaling"
+
+[dependencies]
+crash-common = { path = "../crash-common" }
+wgpu = "30"
+bytemuck = "1"
+ordered-float = "=5.0.0"
+
+[dev-dependencies]
+naga = { version = "30", features = ["wgsl-in"] }

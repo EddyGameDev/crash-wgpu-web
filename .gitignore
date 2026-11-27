@@ -1,0 +1,12 @@
+target/
+web/pkg/
+release/
+_probe/
+
+# Game data is never committed: the player supplies their own disc.
+*.bin
+*.cue
+*.zip
+*.chd
+*.sav
+*.mcr

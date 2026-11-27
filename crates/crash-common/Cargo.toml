@@ -1,0 +1,9 @@
+[package]
+name = "crash-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Disc identity, widescreen geometry and pad mapping for the Crash web port"
+
+[dependencies]
+sha2 = "=0.10.8"

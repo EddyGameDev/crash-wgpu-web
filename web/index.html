@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Crash Bandicoot - Rust / WGPU browser port</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0c0f14" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Crash Bandicoot <span>Rust &middot; WGPU &middot; 30 fps browser port</span></h1>
+      <p class="notice">
+        This project contains <strong>no game data</strong>. Select your own legally
+        obtained <em>Crash Bandicoot (USA)</em> <code>.bin</code> disc image. It is hashed
+        locally by SHA-256 and never leaves your browser. No BIOS is needed.
+      </p>
+    </header>
+
+    <section class="setup" id="setup">
+      <label class="file">
+        <span>Your Crash Bandicoot (USA) .bin <b>required</b></span>
+        <input type="file" id="disc" accept=".bin,.img" />
+      </label>
+      <div class="settings">
+        <label>
+          Screen shape
+          <select id="aspect">
+            <option value="16:9" selected>16:9 widescreen</option>
+            <option value="16:10">16:10</option>
+            <option value="21:9">21:9 ultrawide</option>
+            <option value="4:3">4:3 classic</option>
+            <option value="native">Native PS1 view</option>
+            <option value="stretch">Stretch to fill</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="integer" /> Integer scaling</label>
+        <label class="check"><input type="checkbox" id="sound" checked /> Sound</label>
+        <label class="check"><input type="checkbox" id="onscreen" /> Onscreen controls</label>
+        <button id="start" disabled>Start</button>
+        <button id="fullscreen" class="secondary" title="Toggle fullscreen (F)">Fullscreen</button>
+      </div>
+      <p class="status" id="status">Loading WebAssembly&hellip;</p>
+      <p class="sha">Expected disc SHA-256: <code id="sha">&hellip;</code></p>
+      <p class="fineprint">Presentation is capped at 30 fps; the emulator still runs full-speed internally.</p>
+    </section>
+
+    <section class="screen-wrap">
+      <canvas id="screen" width="1280" height="720" tabindex="0"></canvas>
+    </section>
+
+    <section id="touch-controls" class="touch-controls" aria-label="Onscreen gamepad">
+      <div class="dpad">
+        <button class="up" data-key="up" aria-label="Up">&#9650;</button>
+        <button class="left" data-key="left" aria-label="Left">&#9664;</button>
+        <button class="right" data-key="right" aria-label="Right">&#9654;</button>
+        <button class="down" data-key="down" aria-label="Down">&#9660;</button>
+      </div>
+      <div class="action-pad">
+        <div class="shoulders">
+          <button data-key="l1">L1</button><button data-key="l2">L2</button>
+          <button data-key="r1">R1</button><button data-key="r2">R2</button>
+        </div>
+        <div class="face">
+          <button data-key="select">SELECT</button>
+          <button data-key="start">START</button>
+          <button data-key="triangle">&#9651;</button>
+          <button data-key="square">&#9633;</button>
+          <button data-key="circle">O</button>
+          <button class="cross" data-key="cross">X</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <h2>Controls</h2>
+      <p>
+        <kbd>&larr;&uarr;&darr;&rarr;</kbd> move &middot;
+        <kbd>Z</kbd> Cross &middot; <kbd>X</kbd> Circle &middot;
+        <kbd>A</kbd> Square &middot; <kbd>D</kbd> Triangle &middot;
+        <kbd>Enter</kbd> Start &middot; <kbd>Shift</kbd> Select &middot;
+        <kbd>Q</kbd> L1 &middot; <kbd>E</kbd> R1 &middot; <kbd>F</kbd> fullscreen
+      </p>
+      <p class="fineprint">
+        Touch devices show the onscreen gamepad automatically. Rotate to landscape
+        for the best view.
+      </p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[package]
+name = "crash-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WebAssembly entry point for the Crash Bandicoot WGPU browser port"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+crash-common = { path = "../crash-common" }
+psx-gpu = { path = "../psx-gpu" }
+psx-core = { path = "../../RustStation/crates/psx-core" }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+wgpu = "30"

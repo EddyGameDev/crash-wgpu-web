@@ -1,0 +1,14 @@
+[package]
+name = "crash-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Headless boot verifier for the Crash Bandicoot web port"
+
+[[bin]]
+name = "crash-native"
+path = "src/main.rs"
+
+[dependencies]
+crash-common = { path = "../crash-common" }
+psx-core = { path = "../../RustStation/crates/psx-core" }
